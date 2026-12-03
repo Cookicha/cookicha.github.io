@@ -1,96 +1,240 @@
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Tablettes et écrans intermédiaires */
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 0.9rem;
+  }
+
+  .nav-links li {
+    font-size: 0.72rem;
+  }
+
+  .cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modalites-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablettes étroites et téléphones */
+@media (max-width: 760px) {
+  .grid.deux, .grid.trois {
+    grid-template-columns: 1fr !important;
+  }
+
+  .about-intro h1 {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
+}
+
+/* Menu mobile et mise en page téléphone */
+@media (max-width: 680px) {
+  :root {
+    --space-6: 3.5rem;
+    --space-7: 4rem;
+  }
+
+  .container,
+  .container-medium,
+  .container-small {
+    width: min(100% - 2rem, var(--container));
+  }
+
+  .main-nav,
+  .main-nav .container {
+    min-height: 66px;
+  }
+
+  .main-nav .container {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+
+/*   .main-nav .nav-title.full {
+    display: inline;
+  }
+
+  .main-nav .nav-title.MG {
+    display: none;
+  } */
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  /* Le JS ajoute/retire .is-open sur .nav-links. */
+  .main-nav ul.nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 0 0.75rem;
+  }
+
+  .main-nav ul.nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links li {
+    font-size: 0.82rem;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.55rem 0;
+  }
+
+  .main-nav a.active:not(.nav-title)::after {
+    top: -1em !important;
+  }
+
+  #hero {
+    min-height: 690px;
+    min-height: 88svh;
+    padding: 115px 0 70px;
+    background-position: 64% center;
+  }
+
+  #hero .container {
+    width: min(100% - 2rem, var(--container));
+  }
+
+  #blocktitre .titre {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+    width: min(100% - 2rem, var(--container));
+  }
+
+  .card-illustration {
+    min-height: 165px;
+  }
+
+  .card-illustration img {
+  }
+
+  #logos > div {
+    min-width: 90px;
+  }
+
+  #logos img {
+    max-width: 60vw;
+    max-height: 30vw;
+  }
+  section:first-of-type {
+	padding-top:8rem;
+  }
+  section:last-of-type {
+	padding-bottom:6rem;
+  }
+  #footer {
+    flex-direction: column;
+  }
+
+  #footer #footerGauche,
+  #footer img {
+    width: 100%;
+  }
+
+  #footer img {
+    max-height: 150px;
+  }
+
+  /* Motif topographique : plus discret sur téléphone */
+  .topo-section[data-topo="right"] .topo-svg {
+    opacity: 0.12;
+    mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        black 45%,
+        transparent 100%);
+  }
+
+  .topo-section[data-topo="corner"] .topo-svg {
+    opacity: 0.12;
+  }
+
+  /* Réseau géométrique : maillage moins dense */
+  .network-background {
+    opacity: 0.55;
+  }
+
+  .network-background .network-edge {
+    stroke-width: 0.9;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .contact-intro h1 {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  .contact-details {
+    padding: 1.5rem;
+  }
+  #actu {
+	flex-direction: column;
+  }
+}
+
+/* Petits téléphones */
 @media (max-width: 640px) {
-	/* masquer les éléments superflus */
+  .hide-mobile {
+    display: none !important;
+  }
 
-	.hide-mobile {
-		display: none !important;
-	}
+  #logos {
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    gap: clamp(10px, 10vw, 30px);
+  }
 
-	#logos {
-		flex-flow: column nowrap;
-		justify-content: center;
-		align-items: center;
-		align-content: center;
-		gap: clamp(10px, 10vw, 30px);
-	}
-
-	#logos img {
-		max-width: 50vw !important;
-		height: auto;
-	}
-
+  #logos img {
+    max-width: 50vw !important;
+    height: auto;
+  }
 }
 
-@media (max-device-width:768px) and (orientation: landscape) {
-	html {
-		-webkit-text-size-adjust: 100%;
-		-ms-text-size-adjust: 100%;
-	}
+/* Téléphone tenu à l'horizontale */
+@media (max-device-width: 768px) and (orientation: landscape) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
 }
 
+/* Appareils tactiles */
 @media (pointer: coarse) {
-	.hide-touch {
-		display: none !important;
-		/* Masque complètement l'élément */
-	}
+  .hide-touch {
+    display: none !important;
+  }
 }
 
-
-/* BURGER MENU */
-.nav-toggle {
-	display: none;
-	background: none;
-	border: none;
-	font-size: 1.2rem;
-	cursor: pointer;
-	padding: 0.5rem 0;
-	color: white;
-	z-index: 999;
-}
-
-.main-nav .nav-title.MG {
-	display: none;
-}
-
-@media (max-width: 500px) {
-	.main-nav .nav-title.MG {
-		display: block;
-	}
-
-	.main-nav .nav-title.full {
-		display: none;
-	}
-}
-
-@media (max-width: 400px) {
-	.nav-toggle {
-		display: block;
-	}
-
-	.main-nav ul.nav-links {
-		display: none;
-		flex-direction: column;
-		width: 100%;
-		gap: 0.5rem;
-		padding-top: 0.5rem;
-	}
-
-	.main-nav.open .nav-links {
-		display: flex;
-	}
-
-	.main-nav .container {
-		flex-wrap: wrap;
-	}
-
-	.main-nav a.active:not(.nav-title)::after {
-		top: -1em !important;
-	}
-
-	.main-nav .nav-title.MG {
-		display: none;
-	}
-
-	.main-nav .nav-title.full {
-		display: block;
-	}
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

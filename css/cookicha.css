@@ -1,597 +1,1035 @@
+/*  =========================================================
+    MARTIN GALILÉE — feuille de styles de la page d'accueil
+    Direction : éditoriale, sobre, chaleureuse, scientifique
+    Palette : vert profond / sauge / ivoire / ambre
+    ========================================================= */
+
+/* 1. Variables et règles générales
+      --------------------------------------------------------- */
 :root {
-	--teal: #367D9C;
-	--light-teal: #468DaC;
-	--light-grey: #f3f3f3;
-	--mid-grey: #ccc;
-	--dark-grey: #888;
-	--gap: 20px;
-	--margeXL: 120px;
-	--marge: 80px;
-	--demi-marge: 40px;
-	--dark: #333;
-	--gold: #f9b700;
-	--light-gold: #ffda75;
-	--pink: #ff0080;
-	--green: #99b160;
-	--mauve: #C18AFF;
+  --color-ink: #20302b;
+  --color-green: #183c32;
+  --color-green-light: #1b713a;
+  --color-green-dark: #143028;
+  --color-sage: #dce6d9;
+  --color-sage-light: #eef2eb;
+  --color-paper: #f7f7f2;
+  --color-white: #ffffff;
+  --color-muted: #575e5a;
+  --color-line: #dce2dc;
+  --color-accent: #e2981f;
+  --color-accent-dark: #8c5600;
+  --color-gold: #f9b700;
 
+  --font-main: "Inter", Arial, sans-serif;
+  --content-width: 1120px;
+  --reading-width: 68ch;
+  --heading-width: 24ch;
+
+  --container: 1160px;
+  --container-text: 780px;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --space-7: 6rem;
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+  --radius: var(--radius-medium);
+  --shadow-soft: 0 12px 35px rgba(24, 60, 50, 0.08);
 }
 
-::selection {
-	background-color: var(--gold);
-	-webkit-text-fill-color: white;
-}
-
-* {
-	box-sizing: border-box;
-	/* Inclut padding/marge dans la largeur */
-	scroll-behavior: smooth;
-	margin: 0;
-	padding: 0;
-}
-
-.gris {
-	background-color: var(--light-grey);
-}
-
-.blanc {
-	background-color: white;
-}
-
-.jaune {
-	background-color: var(--light-gold);
-}
-
-.bleu {
-	background-color: var(--teal);
-	color: white;
-}
-
-.dark {
-	color: var(--dark);
-}
-
-.bold {
-	font-weight: 700;
-}
-
-.box-shadow {
-	box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
-}
-
-.no-box-shadow {
-	box-shadow: none !important;
-}
-
-.hide {
-	display: none !important;
-}
-
-.full-vh {
-	min-height: 100vh;
-}
-
-.margin-top {
-	margin-top: var(--demi-marge);
-}
-
-.slope {
-	clip-path: polygon(0 0,
-			100% 0,
-			100% 90%,
-			0 100%);
-}
-
-.tagline {
-	font-size: 1.2em;
-	font-weight: 700;
-	background: var(--pink);
-	background: linear-gradient(90deg, var(--pink) -20%, var(--mauve) 100%);
-	/* Set the background size and repeat properties. */
-	background-size: 100%;
-	background-repeat: repeat;
-	/* Use the text as a mask for the background. */
-	/* This will show the gradient as a text color rather than element bg. */
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-	cursor: wait;
-	padding: 0;
-	margin: 0;
-	font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-	font-family: 'Inter', sans-serif;
-	color: black;
-	line-height: 1.3;
-	background: white;
-	padding: 0;
-	margin: 0;
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-white);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
-main {
-	min-height: 100vh;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-section {
-	position: relative;
-	padding: var(--marge) 0;
-	width: 100%;
-	box-sizing: border-box;
-	z-index: 1;
+a {
+  color: var(--color-green-light);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-section.titre {
-	padding-top: var(--margeXL);
-	text-align: left;
-	background: black;
-	color: white;
-	z-index: 3;
+a:hover {
+  color: var(--color-accent);
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: var(--color-white);
+  background: var(--color-gold);
+}
 
 .container {
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 0 2rem;
-	box-sizing: border-box;
+  width: min(var(--container), calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.container+.container {
+  padding: clamp(2rem, 5vw, 3rem) 0;
+}
+
+.container-medium {
+  width: min(var(--container-text), calc(100% - 3rem));
+  margin-inline: auto;
 }
 
 .container-small {
-	max-width: 640px;
-	margin: 0 auto;
-	padding: 0 2rem;
-	box-sizing: border-box;
-	display: flex;
-	flex-flow: column nowrap;
-	align-items: center;
+  width: min(620px, calc(100% - 3rem));
+  margin-inline: auto;
 }
-.container-medium {
-	max-width: 800px;
-	margin: 0 auto;
-	padding: 0 2rem;
-	box-sizing: border-box;
-	display: flex;
-	flex-flow: column nowrap;
-	align-items: center;
+
+main {
+  overflow: clip;
+}
+
+.contents {
+  display: flex;
+  flex-direction: column;
+}
+
+section {
+  position: relative;
+  padding: clamp(2rem, 5vw, 5rem) 0;
+}
+
+section:first-of-type {
+  padding-top:12rem;
+}
+section#introduction {
+  padding-top:6rem;
+}
+.header {
+  position: relative;
+  z-index: 100;
+  min-height: 76px;
+  color: var(--color-white);
+  background: rgba(20, 48, 40, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* 2. Typographie
+      --------------------------------------------------------- */
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  max-width: var(--heading-width);
+  margin: 0 0 1.1em;
+  color: var(--color-green);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+/* Les titres et textes placés directement dans un conteneur de section
+      conservent aussi leurs largeurs s'ils ont un style local existant. */
+section .container> :is(h1, h2, h3, h4, h5, h6, .section-title) {
+  max-width: var(--heading-width);
+}
+
+section .container> :is(p, ul, ol, blockquote, .section-intro, .text-content) {
+  max-width: var(--reading-width);
 }
 
 h1 {
-	font-family: 'Lilita One', sans-serif;
-	font-size: clamp(2.2em, 4.5vw, 4em);
-	font-weight: 300;
+  max-width: 900px;
+  margin-bottom: var(--space-3);
+  color: var(--color-green);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 750;
+}
+
+#hero h1 {
+  color: var(--color-white);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
 }
 
 h2 {
-	font-family: 'Lilita One', sans-serif;
-	font-size: clamp(1.8em, 3vw, 2.6em);
-	margin: var(--marge) 0 var(--demi-marge) 0;
-	text-transform: uppercase;
-	text-align: center;
-	font-weight: 300;
+  margin-bottom: var(--space-3);
+  color: var(--color-green);
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 700;
 }
 
 h3 {
-	font-family: 'Lilita One', sans-serif;
-	font-weight: 300;
-	font-size: 1.6em;
+  margin-bottom: 0.75rem;
+  color: var(--color-green);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* Gabarit de lecture commun : les contenus textuels ne s'étirent
+      pas sur toute la largeur, quelle que soit leur section. */
+p,
+ul,
+ol,
+blockquote {
+  max-width: var(--reading-width);
+  margin-top: 0;
+  margin-bottom: 1.25em;
+}
+
+p,
+li {
+  font-size: 1rem;
 }
 
 p {
-	max-width: 42rem;
-	margin-bottom: 0.3em;
-
+  color: var(--color-ink);
 }
 
+p:last-child,
+ul:last-child,
+ol:last-child {
+  margin-bottom: 0;
+}
 
+.lead {
+  color: var(--color-muted);
+  font-size: clamp(1.08rem, 1.8vw, 1.25rem);
+  line-height: 1.7;
+}
 
-/* Listes personnalisées */
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--color-accent-dark);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.bubulles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.bubulle {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.25rem 0.35rem 0.25rem 0;
+  padding: 0.4rem 0.8rem;
+  color: var(--color-green);
+  background: var(--color-sage-light);
+  border: 1px solid #d5e0d2;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.highlight {
+  text-decoration: underline;
+  text-decoration-color: #e7bd72;
+  text-decoration-thickness: 0.18em;
+  text-underline-offset: 0.12em;
+}
 
 main ul {
-	text-align: left;
-	list-style: none;
-	padding-left: 0;
-	max-width: 42rem;
+  margin: 0;
+  padding-left: 1.2rem;
 }
 
-main ul li {
-	margin-left: 1.3em;
-	text-indent: -1.3em;
+main li {
+  margin: 0;
+  padding-left: 0.2rem;
 }
 
-main ul li::before {
-	content: "★";
-	margin-right: 0.4em;
-	color: var(--gold);
+main li::marker {
+  color: var(--color-accent);
+}
+
+/* 3. Boutons
+      --------------------------------------------------------- */
+.bouton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  color: var(--color-white);
+  background: var(--color-green);
+  border: 1px solid var(--color-green);
+  border-radius: var(--radius-small);
+  box-shadow: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.bouton:hover {
+  color: var(--color-white);
+  background: var(--color-green-light);
+  border-color: var(--color-green);
+  transform: translateY(-2px);
+}
+
+.bouton--light {
+  color: var(--color-green);
+  background: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.bouton--light:hover {
+  color: var(--color-accent);
+  background: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.bouton--outline {
+  color: var(--color-white);
+  background: transparent;
+  border-color: var(--color-line);
+}
+
+.bouton--outline:hover {
+  color: var(--color-accent);
+  background: var(--color-white);
+  border-color: var(--color-white);
+}
+.margin-top {
+  margin-top: var(--space-2);
+}
+.margin-top-7 {
+  margin-top: var(--space-7);
 }
 
 
-/* Liens */
-a {
-	font-weight: bold;
-	color: var(--gold);
-	text-decoration-thickness: 1px;
-}
-
-a.hover {
-	color: var(--pink);
-}
-
-a.white {
-	color: white;
-	text-decoration: none;
-}
-
-a.fancy:hover {
-	background: #ff0080;
-	background: linear-gradient(90deg, var(--pink) 0%, var(--gold) 85%);
-	/* Set the background size and repeat properties. */
-	background-size: 100%;
-	background-repeat: repeat;
-	/* Use the text as a mask for the background. */
-	/* This will show the gradient as a text color rather than element bg. */
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-}
-
-a.bouton {
-	text-transform: uppercase;
-	display: inline-block;
-	font-family: 'Inter', sans-serif;
-	background-color: var(--gold);
-	color: white;
-	font-weight: 900;
-	font-size: 0.9rem;
-	padding: 1em 2em;
-	cursor: pointer;
-	border-radius: 3px;
-	border: none;
-	box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6);
-	text-decoration: none;
-	box-sizing: border-box;
-	text-align: center;
-	text-shadow: 0 0 6px rgba(132, 97, 0, 0.3);
-}
-
-a.bouton:hover {
-	background: var(--pink);
-	background: linear-gradient(90deg, var(--pink) 0%, var(--gold) 85%);
-	color: white;
-}
-
-.main nav * {
-	min-width: 0;
-}
-
+/* 4. Navigation
+    --------------------------------------------------------- */
 .main-nav {
-	width: 100vw;
-	max-width: 100%;
-	overflow: hidden;
-	position: fixed;
-	top: 0;
-	background: black;
-	z-index: 200;
-	font-size: clamp(0.6rem, 1.6vw, 0.9rem);
-	line-height: 2;
+  position: absolute;
+  z-index: 100;
+  inset: 0 0 auto;
+  min-height: 76px;
+  color: var(--color-white);
+  background: var(--color-green-dark);
 }
 
 .main-nav .container {
-	display: flex;
-	flex-direction: row;
-	flex-wrap: nowrap;
-	justify-content: space-between;
-	align-items: center;
-	/* Alignement vertical si nécessaire */
-	width: 100%;
-}
-
-.main-nav .nav-title {
-	font-family: 'Lilita One', sans-serif;
-	font-size: 2em;
-	font-weight: 300;
-	position: relative;
-}
-
-.main-nav .nav-title a {
-	font-weight: normal;
-}
-
-.main-nav .nav-links {
-	display: flex;
-	flex-direction: row;
-	flex-wrap: nowrap;
-	justify-content: flex-end;
-	align-items: center;
-	gap: clamp(0.5rem, 2vw, 2rem);
-	font-weight: 700;
-	text-transform: uppercase;
-	background: black;
-	line-height: 4;
-}
-
-.main-nav .nav-links li {
-	text-align: left;
-	list-style: none;
-	padding: 0;
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
 }
 
 .main-nav a {
-	background-color: black;
-	color: var(--mid-grey);
-	text-decoration: none;
+  color: var(--color-white);
+  text-decoration: none;
 }
 
-.main-nav a:hover,
-a.menulike:hover {
-	background: var(--pink);
-	background: linear-gradient(90deg, var(--pink) 0%, var(--gold) 85%);
-	/* Set the background size and repeat properties. */
-	background-size: 100%;
-	background-repeat: repeat;
-	/* Use the text as a mask for the background. */
-	/* This will show the gradient as a text color rather than element bg. */
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	text-decoration: none;
+.main-nav .nav-title {
+  flex: 0 0 auto;
+  color: var(--color-white);
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
 }
 
-.main-nav a.active {
-	color: white;
+.main-nav .nav-title:hover,
+.main-nav .nav-links a:hover {
+  color: var(--color-accent);
 }
 
-.main-nav a.active:not(.nav-title)::after {
-	content: "";
-	display: block;
-	width: 100%;
-	height: 0.2em;
-	background: white;
-	position: absolute;
-	left: 0;
-	top: 160%;
-	position: relative;
-	font-size: inherit;
+.main-nav .MG {
+  display: none;
 }
 
-/* --- HERO --- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.65rem 0;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+.nav-toggle {
+  display: none;
+  padding: 0.5rem 0.7rem;
+  color: var(--color-white);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-small);
+  font: inherit;
+  cursor: pointer;
+}
+button.nav-toggle {
+  width:46px;
+  height:46px;
+}
+
+/* 5. Hero
+      --------------------------------------------------------- */
 #hero {
-	height: 100vh;
-	min-height: 600px;
-	overflow: hidden;
-	background-image: url("../img/naute-blur.jpg");
-	background-size: cover;
-	background-repeat: no-repeat;
-	background-position: 25% center;
-	background-attachment: fixed;
-	box-shadow: inset 0 -2px 6px 0 rgba(0, 0, 0, 0.5);
+  display: flex;
+  height: 100vh;
+  min-height: 680px;
+  align-items: center;
+  padding: 260px 0 100px;
+  color: var(--color-white);
+  background:
+    linear-gradient(90deg, rgba(13, 35, 29, 0.2) 0%, rgba(13, 35, 29, 0.1) 48%, rgba(13, 35, 29, 0) 100%),
+    url("../img/naute-blur-flip.jpg") center 55% / cover no-repeat;
+}
+
+#hero .container {
+  width: min(var(--container), calc(100% - 3rem));
 }
 
 #blocktitre {
-	margin-top: 40vh;
-	color: white;
-	text-shadow: 0.2em 0.2em 0 rgba(0, 0, 0, 0.5), 0 0 5px rgba(0, 0, 0, 0.1), 0 0 20px rgba(0, 0, 0, 0.2);
+  max-width: 900px;
+  text-shadow: 0 0 1px black, 0 0 4px black;
 }
 
 #blocktitre .gros-titre {
-	font-size: clamp(2.6rem, 8vw, 8rem);
-	font-family: 'Lilita One', 'Inter', sans-serif;
-	font-weight: 300;
+  margin-bottom: 0.8rem;
+  color: var(--color-white);
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 650;
+  letter-spacing: 0.01em;
 }
 
 #blocktitre .titre {
-	font-size: clamp(1.2rem, 2.6vw, 4rem);
-	font-family: 'Inter', sans-serif;
-	font-weight: 800;
-}
-#blocktitre .sous-titre {
-	font-size: clamp(1rem, 2.2vw, 3rem);
-	font-family: 'Inter', sans-serif;
-	font-weight: 800;
+  max-width: 850px;
+  color: var(--color-white);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
 }
 
-/* --- CREDIT --- */
+#blocktitre .sous-titre {
+  max-width: 50ch;
+  margin-top: 1.5rem;
+  color: var(--color-white);
+  font-size: clamp(1rem, 1.8vw, 2rem);
+  font-weight: 450;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
 #credit {
-	text-align: right;
-	color: #555;
-	font-size: 0.6em;
-	padding: 0 1em;
+  padding: 0.45rem 1.5rem;
+  color: #707a74;
+  background: var(--color-paper);
+  font-size: 0.7rem;
+  text-align: right;
 }
 
 #credit a {
-	color: inherit;
+  color: inherit;
 }
 
-/* --- CARDS --- */
-.cards-container {
-	display: flex;
-	flex-flow: row wrap;
-	justify-content: center;
-	gap: var(--gap);
-	margin: 0 2rem;
+/* 6. Sections communes
+      --------------------------------------------------------- */
+section.white {
+  background: var(--color-white);
 }
+
+section.paper {
+  background: var(--color-paper);
+}
+
+section.paperfromwhite {
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-paper) 20%);
+}
+
+section.papertowhite {
+  background: linear-gradient(0deg, var(--color-white) 0%, var(--color-paper) 20%);
+}
+
+section.sage-lightfrompaper {
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-sage-light) 10%);
+}
+
+section.sage {
+  background: var(--color-sage);
+}
+
+section.sage-light {
+  background: linear-gradient(0deg, var(--color-paper) 0%, var(--color-sage-light) 10%, var(--color-sage-light) 90%, var(--color-paper) 100%);
+}
+
+section.dark {
+  color: var(--color-white);
+  background: var(--color-green);
+}
+
+
+/* 7. GRID / FLEX
+      --------------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.grid.deux {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.trois {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.wide {
+  gap: var(--space-5);
+}
+.flex {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1.2rem;
+}
+.flex.vertical {
+  flex-flow: column wrap;
+}
+
+/* 8. Cards
+      --------------------------------------------------------- */
 
 .card {
-	flex: 0 1 360px;
-	padding: var(--gap);
-	border-radius: 3px;
-	background: white;
-	font-size: 0.9rem;
-	display: flex;
-	flex-flow: column nowrap;
-	justify-content: flex-start;
-	gap: var(--gap);
-	box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
 }
 
-.small .card {
-	flex: 0 1 240px;
-	box-shadow: none;
-	background: transparent;
+.card-illustration {
+  display: grid;
+  min-height: 190px;
+  place-items: center;
+  background: var(--color-sage-light);
+  border-bottom: 1px solid var(--color-line);
 }
 
-.small .card .card-contents {
-	padding: 0 4px;
+.card-illustration img {
+  width: 100%;
+  object-fit: cover;
 }
 
-.small .card .card-contents h3 {
-	text-align: left;
-	line-height: 1;
+.card-contents {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.5rem 1.5rem 1rem;
 }
 
-.large .card {
-	flex: 1 1 510px;
+.card-contents h3 {
+  margin-bottom: 0;
+  font-size: 1.35rem;
 }
 
-.card>* {
-	margin: 0;
+.card-contents p {
+  margin-bottom: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
 }
 
-.card .card-illustration {
-	text-align: center;
-}
-
-.card .card-illustration img {
-	max-width: 320px;
-	max-height: 228px;
-	object-fit: contain;
-	margin: auto;
-	/* Centre l'image si elle est plus petite */
-	display: block;
-	/* Évite les espaces bizarres */
-	box-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
-}
-
-.small .card .card-illustration img {
-	max-width: 260px;
-	max-height: 600px;
-}
-
-.large .card .card-illustration img {
-	max-width: 510px;
-	max-height: 320px;
-}
-
-.card .card-contents {
-	display: flex;
-	flex-flow: column nowrap;
-	gap: 1em;
-}
-
-.card .card-contents h3 {
-	text-align: center;
-}
-
-.card:nth-child(even) ul li::before,
-ul.pink li::before {
-	color: var(--pink);
+.card-contents ul {
+  margin-top: 0.2rem;
+  color: var(--color-ink);
+  font-size: 0.9rem;
 }
 
 .card .bouton {
-	margin-top: auto;
+  align-self: flex-start;
+  margin: 0 1.5rem 1.5rem;
 }
 
-/* --- LOGOS --- */
+.card .bouton:hover {
+  transform: translateY(-1px);
+}
+
+/* 9. À propos
+      --------------------------------------------------------- */
+.about-content {
+  max-width: 780px;
+}
+
+.about-content p {
+  color: var(--color-muted);
+}
+
+.about-content .about-lead {
+  color: var(--color-ink);
+  font-size: 1.15rem;
+}
+
+/* 10. Logos clients
+      --------------------------------------------------------- */
 #logos {
-	display: flex;
-	flex-flow: row wrap;
-	justify-content: center;
-	align-items: center;
-	align-content: center;
-	gap: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem 2.5rem;
+  padding: 3rem 0;
+  background-color: var(--color-white);
+  box-shadow: 0 0 80px var(--color-white);
+}
+
+#logos>div {
+  display: grid;
+  min-width: 110px;
+  min-height: 65px;
+  place-items: center;
 }
 
 #logos img {
-	max-width: 200px;
-	max-height: 120px;
+  width: auto;
+  max-width: 200px;
+  max-height: 100px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.72;
 }
 
-/* --- EXEMPLES --- */
-section.exemples {}
-
-section.exemples .exemple {
-	display: flex;
-	flex-flow: row wrap;
-	justify-content: center;
-	align-items: center;
-	gap: var(--gap);
+#logos img:hover {
+  filter: grayscale(0);
+  opacity: 1;
 }
 
-section.exemples .exemple:not(:last-child)::after {
-	content: "";
-	display: block;
-	width: 100%;
-	height: 2px;
-	background: linear-gradient(to right,
-			transparent,
-			var(--mid-grey),
-			transparent);
-	margin: 2rem 0;
-	/* Espace entre le projet et la ligne */
-}
 
-section.exemples .exemple:last-child {
-	padding-bottom: 100px;
-}
-
-section.exemples .exemple .column {
-	flex: 1;
-}
-
-section.exemples .exemple .column:first-child {
-	text-align: center;
-}
-
-section.exemples .exemple .column>img,
-section.exemples .exemple .column>a>img {
-	max-width: 100%;
-	max-height: 400px;
-	object-fit: contain;
-	border-radius: 3px;
-	box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
-	margin: 0 auto;
-}
-
-.description ul {
-	margin-bottom: 1em;
-}
-
+/* 13. Footer existant
+      --------------------------------------------------------- */
 #footer {
-	background: black;
-	color: white;
-	position: relative;
-	height: 240px;
-	margin: 0;
-	display: flex;
-	flex-flow: row nowrap;
-	justify-content: space-between;
-	align-items: stretch;
-	box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
-	font-size: clamp(0.5em, 2.6vw, 1em);
+  display: flex;
+  min-height: 220px;
+  align-items: stretch;
+  justify-content: space-between;
+  overflow: hidden;
+  color: var(--color-white);
+  background: #102b24;
 }
 
 #footer #footerGauche {
-	width: 50%;
-	height: 240px;
-	position: relative;
-	display: flex;
-	flex-flow: column nowrap;
-	justify-content: center;
-	align-items: center;
+  display: flex;
+  width: 50%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+#footer #footerGauche * {
+  color: var(--color-white);
+}
+
+#footer #footerGauche a {
+  text-decoration: none;
+}
+
+#footer #footerGauche a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
 }
 
 #footer #footerGauche p {
-	color: white;
-	font-weight: bold;
-	text-align: center;
+  color: var(--color-white);
+  text-align: center;
 }
 
 #footer img {
-	width: 50%;
-	float: right;
-	top: 0;
-	object-fit: cover;
-	object-position: left 42%;
-	height: inherit;
+  width: 50%;
+  max-height: 260px;
+  object-fit: cover;
+  object-position: left center;
+}
+
+/* 14. DIVERS
+      --------------------------------------------------------- */
+.hide {
+  display: none !important;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.box-shadow {
+  box-shadow: var(--shadow-soft);
+}
+
+.no-box-shadow {
+  box-shadow: none !important;
+}
+
+.full-vh {
+  min-height: 100vh;
+}
+
+/* =========================================================
+      MOTIF TOPOGRAPHIQUE — décor SVG généré en JavaScript
+      ========================================================= */
+
+/* Les sections décorées constituent leur propre contexte
+      de superposition. Le motif reste derrière le contenu. */
+
+.topo-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Fonds */
+
+.topo-section--ivory {
+  background-color: var(--color-paper);
+}
+
+.topo-section--sage {
+  background-color: var(--color-sage-light);
+}
+
+.topo-section--dark {
+  color: var(--color-white);
+  background-color: var(--color-green);
+}
+
+.topo-section--dark h2 {
+  color: var(--color-white);
+}
+
+.topo-section--dark p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Le contenu passe au-dessus du SVG */
+
+.topo-section>*:not(.topo-svg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* SVG en arrière-plan */
+
+.topo-svg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--color-green-light);
+  opacity: 0.22;
+}
+
+/* Motif principalement à droite */
+
+.topo-section[data-topo="right"] .topo-svg {
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      transparent 20%,
+      black 65%);
+}
+
+/* Motif concentré dans un angle */
+
+.topo-section[data-topo="corner"] .topo-svg {
+  mask-image: radial-gradient(ellipse at 90% 15%,
+      black 0%,
+      black 25%,
+      transparent 72%);
+}
+
+/* Couleurs et intensités */
+
+.topo-section--ivory .topo-svg {
+  color: var(--color-green-light);
+  opacity: 0.20;
+}
+
+.topo-section--sage .topo-svg {
+  color: var(--color-green-light);
+  opacity: 0.25;
+}
+
+.topo-section--dark .topo-svg {
+  color: var(--color-sage);
+  opacity: 0.24;
+}
+
+/* Tracés */
+
+.topo-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mobile : motif plus discret pour ne pas gêner la lecture */
+
+@media (max-width: 680px) {
+  .topo-section[data-topo="right"] .topo-svg {
+    opacity: 0.12;
+    mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        black 45%,
+        transparent 100%);
+  }
+
+  .topo-section[data-topo="corner"] .topo-svg {
+    opacity: 0.12;
+  }
+}
+
+
+/* =========================================================
+      RÉSEAU GÉOMÉTRIQUE CONTINU
+      Un seul SVG traverse toutes les sections de la page.
+      ========================================================= */
+
+/* Conteneur général */
+
+.network-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Le SVG occupe toute la hauteur du conteneur */
+
+.network-background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Couche colorée de chaque section */
+
+.network-stage>section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Tout le contenu passe devant le réseau */
+
+.network-stage>section>* {
+  position: relative;
+  z-index: 2;
+}
+
+/* Le dessin reste fin et discret */
+
+.network-background .network-edge {
+  fill: none;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.network-background .network-node {
+  stroke-width: 1.1;
+}
+
+.network-background .network-node--small {
+  opacity: 0.65;
+}
+
+.network-background .network-node--large {
+  opacity: 0.9;
+}
+
+/* Quelques segments plus discrets */
+
+.network-background .network-edge--subtle {
+  opacity: 0.45;
+}
+
+/* Mobile : maillage moins dense visuellement */
+
+@media (max-width: 680px) {
+  .network-background {
+    opacity: 0.55;
+  }
+
+  .network-background .network-edge {
+    stroke-width: 0.9;
+  }
+}
+
+/* =========================================================
+   PAGE CONTACT
+   ========================================================= */
+.container.grid.assymetric {
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(3rem, 8vw, 8rem);
+}
+
+
+.contact-details {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-item {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--color-accent-dark);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-email {
+  display: inline-block;
+  color: var(--color-green);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contact-item strong {
+  display: block;
+  color: var(--color-green);
+  font-size: 1.15rem;
+}
+
+.contact-item p {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.contact-button {
+  width: 100%;
+  margin-top: 0.2rem;
+}
+
+
+
+
+/* ----------------------------
+    EXEMPLES
+    -------------------------------- */
+.exemple {
+  justify-content: center;
+  align-items: center;
+}
+
+.exemple .column>img,
+.exemple .column>a>img {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+}
+
+.exemple .column>a {
+  transition: transform 160ms ease;
+}
+
+.exemple .column>a:hover {
+  transform: translateY(-2px);
+}
+
+.exemple .column.left {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.exemple + .exemple {
+  margin-top: var(--space-7);
+  border-top:1px solid var(--color-line);
+  padding-top:var(--space-7);
 }

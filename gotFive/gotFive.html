@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les 60 éléments</title>
+<style>
+:root{--g:#01c191;--p:#dc87e5;--b:#00b3e5;--r:#f24000;--y:#ffbb02;--ink:#253044;--line:#dce2e9;}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:var(--ink);font:15px system-ui}header{background:white;padding:15px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}h1{font-size:24px;margin:0}main{max-width:1200px;margin:auto;padding:16px}button{border:0;border-radius:9px;padding:10px 14px;background:#27364c;color:white;font:inherit;font-weight:650;cursor:pointer}button.alt{background:#e9edf3;color:var(--ink)}button:disabled{opacity:.5}#intro,.panel,#status{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:14px}#intro{text-align:center;padding:35px}#intro p{max-width:650px;margin:12px auto 20px;color:#687386}#game{display:none}.bar,.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.counter{background:white;border:1px solid var(--line);border-radius:9px;padding:8px 13px}.counter strong{font-size:22px;margin-left:6px}h2{font-size:17px;margin:0}.hint{font-size:12px;color:#687386}.cards{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:74px}
+.card{width:58px;height:58px;border:2px solid #0002;border-top-left-radius:16px;border-top-right-radius:16px;border-bottom-left-radius:4px;border-bottom-right-radius:4px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 4px;box-shadow:0 2px 4px #17203318;flex:none;user-select:none}
+.green{background:var(--g)}.purple{background:var(--p)}.blue{background:var(--b)}.red{background:var(--r)}.yellow{background:var(--y)}
+.num{font-size:24px;line-height:1;font-weight:800;color:white;text-shadow:0 1px 2px #0003}.stars{font-size:14px;letter-spacing:1px;color:white;line-height:1}
+/* .yellow .num,.yellow .stars{color:#382f18;text-shadow:none} */
+.hidden{cursor:pointer}.hidden:hover{transform:translateY(-3px)}
+.revealed-choice{display:inline-flex;cursor:pointer;border-top-left-radius:16px;border-top-right-radius:16px;border-bottom-left-radius:4px;border-bottom-right-radius:4px;padding:0px}
+.revealed-choice:hover{transform:translateY(-2px)}
+.revealed-choice.selectable{outline:3px solid var(--ink);outline-offset:2px}.secret .num,.secret .stars{visibility:hidden}.secret.stars-known .stars{visibility:visible}.crossed{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#222}
+#secret-line{display:flex;align-items:flex-end;flex-wrap:wrap;gap:9px;min-height:90px}.cell{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:60px}.stack{display:flex;flex-direction:column;align-items:center;gap:4px}.compare-card{width:51px;height:51px}.selectable{outline:3px solid var(--ink);outline-offset:2px;cursor:pointer}.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.legend{display:flex;gap:10px;flex-wrap:wrap}.legend span{font-size:12px;color:#687386;display:flex;align-items:center;gap:5px}.dot{width:10px;height:10px;border-radius:3px}
+@media(max-width:600px){main{padding:10px}header{padding:12px}.panel{padding:11px}.card{width:51px;height:65px}.num{font-size:21px}.stars{font-size:12px}}
+</style></head><body>
+<header><div><h1>Les 60 éléments</h1><div class="hint">Jeu de déduction individuel</div></div><button class="alt" id="restart" hidden>Nouvelle partie</button></header>
+<main>
+<section id="intro"><h2>Prêt à jouer ?</h2><p>Tu reçois cinq éléments secrets, un de chaque couleur. Dix autres éléments sont révélés. À chaque tour, révèle un élément caché puis utilise-le pour le situer dans la ligne ou comparer ses étoiles à celles d'un élément secret.</p><button id="start">Lancer une partie</button></section>
+<div id="game">
+<div class="bar"><div class="counter">Tours terminés <strong id="turn">0</strong></div><div class="legend"><span><i class="dot" style="background:var(--g)"></i>Vert</span><span><i class="dot" style="background:var(--p)"></i>Mauve</span><span><i class="dot" style="background:var(--b)"></i>Bleu</span><span><i class="dot" style="background:var(--r)"></i>Rouge</span><span><i class="dot" style="background:var(--y)"></i>Jaune</span></div></div>
+<div id="status">Clique sur un élément caché pour commencer.</div>
+<section class="panel"><div class="head"><h2>Éléments révélés disponibles</h2><span class="hint">Ils quittent cette zone après utilisation</span></div><div id="revealed" class="cards"></div></section>
+<section class="panel"><div class="head"><h2>Éléments cachés</h2><span class="hint" id="left"></span></div><div id="hidden" class="cards"></div></section>
+<section class="panel"><div class="head"><h2>Ta ligne</h2><button class="alt" id="show-secrets">Révéler les éléments secrets</button></div><div class="hint" style="margin-bottom:10px">Les éléments secrets restent masqués. Les repères visibles sont placés à leur position numérique exacte.</div><div id="secret-line"></div></section>
+</div></main>
+<script>
+"use strict";
+const colors={1:"green",2:"purple",3:"blue",4:"red",0:"yellow"}, order=["green","purple","blue","red","yellow"];
+let hidden=[],revealed=[],secrets=[],anchors=[],turn=0,phase="reveal",current=null,showSecrets=false;
+function deck60(){let ranks={green:0,purple:0,blue:0,red:0,yellow:0},a=[];for(let n=1;n<=60;n++){let c=colors[n%5];ranks[c]++;a.push({n,c,s:(ranks[c]-1)%3+1})}let nums=a.map(x=>x.n);if(a.length!==60||new Set(nums).size!==60||nums.some((n,i)=>n!==i+1))throw Error("Erreur : la série 1 à 60 est incomplète.");return a}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function face(x,kind="",cross=false,secretStars=false){
+  const isSecret=kind==="secret", isHidden=kind==="hidden";
+  const numVisible=(!isSecret&&!isHidden)||showSecrets;
+  const starsVisible=(!isSecret&&!isHidden)||showSecrets||secretStars;
+  return `<div class="card ${x.c} ${kind} ${secretStars?"stars-known":""}">
+    <span class="num" style="visibility:${numVisible?"visible":"hidden"}">${x.n}</span>
+    <span class="stars ${cross?"crossed":""}" style="visibility:${starsVisible?"visible":"hidden"}">${"★".repeat(x.s)}</span>
+  </div>`;
+}
+function say(t){document.getElementById("status").textContent=t}
+function start(){let pool=shuffle(deck60());secrets=[];for(let c of order){let i=pool.findIndex(x=>x.c===c);secrets.push(pool.splice(i,1)[0])}secrets.sort((a,b)=>a.n-b.n);revealed=[];for(let c of order)for(let k=0;k<2;k++){let i=pool.findIndex(x=>x.c===c);revealed.push(pool.splice(i,1)[0])}revealed=shuffle(revealed);hidden=shuffle(pool);anchors=[];turn=0;phase="reveal";current=null;showSecrets=false;document.getElementById("turn").textContent="0";document.getElementById("show-secrets").textContent="Révéler les éléments secrets";document.getElementById("intro").style.display="none";document.getElementById("game").style.display="block";document.getElementById("restart").hidden=false;render();say("Tour 1 : clique sur un élément caché pour le révéler.")}
+function render(){document.getElementById("turn").textContent=turn;document.getElementById("left").textContent=hidden.length+" restant(s)";document.getElementById("revealed").innerHTML=revealed.map(x=>`<span class="revealed-choice" data-revealed="${x.n}" role="button" tabindex="0">${face(x)}</span>`).join("");
+document.querySelectorAll(".revealed-choice").forEach(el=>{
+  el.onclick=()=>selectRevealed(Number(el.dataset.revealed));
+  el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectRevealed(Number(el.dataset.revealed));}};
+  if(phase==="select-revealed") el.classList.add("selectable");
+});let h=document.getElementById("hidden");h.innerHTML=hidden.map(x=>`<span data-n="${x.n}" role="button">${face(x,"hidden")}</span>`).join("");h.querySelectorAll("[data-n]").forEach(el=>{el.onclick=()=>reveal(+el.dataset.n);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal(+el.dataset.n)}};el.tabIndex=0});
+let entries=[...secrets.map(x=>({type:"secret",x})),...anchors.filter(x=>x.type==="order").map(x=>({type:"anchor",x:x.x}))].sort((a,b)=>a.x.n-b.x.n);
+document.getElementById("secret-line").innerHTML=entries.map(e=>{if(e.type==="anchor")return `<div class="cell"><div class="hint">Repère</div>${face(e.x)}</div>`;let comps=anchors.filter(a=>a.secretN===e.x.n&&a.type==="compare");let above=comps.map(a=>face(a.x,"compare-card",!a.same)).join("");let known=comps.some(a=>a.same);return `<div class="cell"><div class="stack">${above}</div>${face(e.x,"secret",false,known)}</div>`}).join("");
+if(phase==="choose-secret"){let cards=[...document.querySelectorAll("#secret-line .secret")];cards.forEach((el,i)=>{el.classList.add("selectable");el.onclick=()=>compare(i)})}}
+function reveal(n){
+  if(phase!=="reveal")return;
+  let i=hidden.findIndex(x=>x.n===n);if(i<0)return;
+  const newlyRevealed=hidden.splice(i,1)[0];
+  revealed.push(newlyRevealed);
+  phase="select-revealed";
+  render();
+  say("Un nouvel élément a été révélé et ajouté à la zone des éléments révélés. Choisis maintenant n'importe quel élément révélé pour effectuer ton action.");
+}
+function selectRevealed(n){
+  if(phase!=="select-revealed")return;
+  const item=revealed.find(x=>x.n===n);if(!item)return;
+  current=item;phase="action";render();
+  const s=document.getElementById("status");
+  s.innerHTML=`Élément sélectionné : <strong>${current.n} — ${"★".repeat(current.s)}</strong><div class="action-row"><button id="place">Placer dans la ligne (ordre numérique)</button><button class="alt" id="compare">Comparer les étoiles</button><button class="alt" id="back">Choisir un autre élément</button></div>`;
+  document.getElementById("place").onclick=place;
+  document.getElementById("compare").onclick=chooseSecret;
+  document.getElementById("back").onclick=()=>{
+    current=null;phase="select-revealed";render();
+    say("Choisis un élément dans la zone des éléments révélés.");
+  };
+}
+function removeCurrent(){revealed=revealed.filter(x=>x.n!==current.n);current=null;turn++;phase="reveal";render()}
+function place(){if(phase!=="action")return;anchors.push({x:current,type:"order"});removeCurrent();say("Le repère visible a été placé à sa position numérique exacte dans la ligne. Note l'information, puis révèle un nouvel élément caché pour commencer le tour suivant.")}
+function chooseSecret(){if(phase!=="action")return;phase="choose-secret";render();say("Choisis l'élément secret à comparer. Le résultat indiquera uniquement si le nombre d'étoiles est identique ou différent.")}
+function compare(i){if(phase!=="choose-secret")return;let secret=secrets[i],same=secret.s===current.s;anchors.push({x:current,type:"compare",secretN:secret.n,same});removeCurrent();say(same?"Même nombre d'étoiles : les étoiles de l'élément secret sont révélées.":"Nombre d'étoiles différent. Les étoiles de l'élément comparé sont barrées.");}
+document.getElementById("start").onclick=start;document.getElementById("restart").onclick=()=>{if(confirm("Recommencer la partie ?"))start()};document.getElementById("show-secrets").onclick=()=>{showSecrets=!showSecrets;document.getElementById("show-secrets").textContent=showSecrets?"Masquer les éléments secrets":"Révéler les éléments secrets";render()};
+</script></body></html>

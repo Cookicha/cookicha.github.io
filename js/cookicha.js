@@ -39,7 +39,7 @@ loadPartial("#footer", "/partials/footer.html");
 $('').css({ cursor: 'wait' });
 (function ($) {
   $(window).load(function () {
-    if (!$("#theseScroll").length) return;
+    if (!$("#PFScroll").length) return;
     var scrollamount = $("#ref").height();
     $("#ministereScroll,#theseScroll,#PFScroll").mCustomScrollbar({
       scrollButtons: { enable: true, scrollType: "stepped" },
