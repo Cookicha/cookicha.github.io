@@ -1,0 +1,77 @@
+[
+  {
+    "question": "C",
+    "answer": "Do Mi Sol",
+    "position": 0
+  },
+  {
+    "question": "D",
+    "answer": "Ré Fa# La",
+    "position": 1
+  },
+  {
+    "question": "E",
+    "answer": "Mi Sol# Si",
+    "position": 2
+  },
+  {
+    "question": "F",
+    "answer": "Fa La Do",
+    "position": 3
+  },
+  {
+    "question": "G",
+    "answer": "Sol Si Ré",
+    "position": 4
+  },
+  {
+    "question": "A",
+    "answer": "La Do# Mi",
+    "position": 5
+  },
+  {
+    "question": "B",
+    "answer": "Si Ré# Fa#",
+    "position": 6
+  },
+  {
+    "question": "Cm",
+    "answer": "Do Mib Sol",
+    "position": 7
+  },
+  {
+    "question": "Dm",
+    "answer": "Ré Fa La",
+    "position": 8
+  },
+  {
+    "question": "Em",
+    "answer": "Mi Sol Si",
+    "position": 9
+  },
+  {
+    "question": "Fm",
+    "answer": "Fa Sol# Do",
+    "position": 10
+  },
+  {
+    "question": "Gm",
+    "answer": "Sol Sib Ré",
+    "position": 11
+  },
+  {
+    "question": "Am",
+    "answer": "La Do Mi",
+    "position": 12
+  },
+  {
+    "question": "Bm",
+    "answer": "Si Ré Fa#",
+    "position": 13
+  },
+  {
+    "question": "Num Izïa",
+    "answer": "07 82 69 91 56",
+    "position": 14
+  }
+]

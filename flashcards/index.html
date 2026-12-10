@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eeeeee">
+  <meta name="description" content="Une pile de flashcards avec cinq degrés de familiarité.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Ma pile de cartes</title>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Ma pile</h1>
+      <p id="pile-count">Chargement…</p>
+    </header>
+
+    <main>
+      <section id="study" aria-live="polite">
+        <div id="card" class="card" role="button" tabindex="0" aria-label="Retourner la carte">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <span class="face-label">QUESTION</span>
+              <p id="question"></p>
+              <span class="flip-hint">Toucher pour voir la réponse</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="face-label">RÉPONSE</span>
+              <p id="answer"></p>
+              <span class="flip-hint">Toucher pour revenir à la question</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="rating-area" class="rating-area" hidden>
+          <p class="rating-title">À quel point connais-tu cette carte ?</p>
+          <div class="rating-buttons" aria-label="Degré de familiarité">
+            <button data-level="1" class="rating rating-1"><strong>1</strong><span>Pas du tout</span></button>
+            <button data-level="2" class="rating rating-2"><strong>2</strong><span>Peu</span></button>
+            <button data-level="3" class="rating rating-3"><strong>3</strong><span>Moyen</span></button>
+            <button data-level="4" class="rating rating-4"><strong>4</strong><span>Bien</span></button>
+            <button data-level="5" class="rating rating-5"><strong>5</strong><span>Acquis</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="empty-state" hidden>
+        <h2>La pile est vide</h2>
+        <p>Ajoute des cartes dans le fichier <code>cards.json</code>, puis recharge l’application.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p id="status">Une seule pile · cinq degrés de familiarité</p>
+      <div class="footer-actions">
+        <button id="reset-button" class="secondary">Réinitialiser la pile</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
