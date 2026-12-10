@@ -8,12 +8,12 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./style.css">
-  <title>Ma pile de cartes</title>
+  <title>Flashcards</title>
 </head>
 <body>
   <div id="app">
     <header>
-      <h1>Ma pile</h1>
+      <h1>Flashcards</h1>
       <p id="pile-count">Chargement…</p>
     </header>
 
@@ -34,7 +34,7 @@
           </div>
         </div>
 
-        <div id="rating-area" class="rating-area" hidden>
+        <div id="rating-area" class="rating-area">
           <p class="rating-title">À quel point connais-tu cette carte ?</p>
           <div class="rating-buttons" aria-label="Degré de familiarité">
             <button data-level="1" class="rating rating-1"><strong>1</strong><span>Pas du tout</span></button>
@@ -53,7 +53,7 @@
     </main>
 
     <footer>
-      <p id="status">Une seule pile · cinq degrés de familiarité</p>
+      <!-- <p id="status">Une seule pile · cinq degrés de familiarité</p> -->
       <div class="footer-actions">
         <button id="reset-button" class="secondary">Réinitialiser la pile</button>
       </div>

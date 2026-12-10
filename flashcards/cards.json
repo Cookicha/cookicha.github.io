@@ -1,77 +1,62 @@
 [
   {
     "question": "C",
-    "answer": "Do Mi Sol",
-    "position": 0
+    "answer": "Do Mi Sol"
   },
   {
     "question": "D",
-    "answer": "Ré Fa# La",
-    "position": 1
+    "answer": "Ré Fa# La"
   },
   {
     "question": "E",
-    "answer": "Mi Sol# Si",
-    "position": 2
+    "answer": "Mi Sol# Si"
   },
   {
     "question": "F",
-    "answer": "Fa La Do",
-    "position": 3
+    "answer": "Fa La Do"
   },
   {
     "question": "G",
-    "answer": "Sol Si Ré",
-    "position": 4
+    "answer": "Sol Si Ré"
   },
   {
     "question": "A",
-    "answer": "La Do# Mi",
-    "position": 5
+    "answer": "La Do# Mi"
   },
   {
     "question": "B",
-    "answer": "Si Ré# Fa#",
-    "position": 6
+    "answer": "Si Ré# Fa#"
   },
   {
     "question": "Cm",
-    "answer": "Do Mib Sol",
-    "position": 7
+    "answer": "Do Mib Sol"
   },
   {
     "question": "Dm",
-    "answer": "Ré Fa La",
-    "position": 8
+    "answer": "Ré Fa La"
   },
   {
     "question": "Em",
-    "answer": "Mi Sol Si",
-    "position": 9
+    "answer": "Mi Sol Si"
   },
   {
     "question": "Fm",
-    "answer": "Fa Sol# Do",
-    "position": 10
+    "answer": "Fa Sol# Do"
   },
   {
     "question": "Gm",
-    "answer": "Sol Sib Ré",
-    "position": 11
+    "answer": "Sol Sib Ré"
   },
   {
     "question": "Am",
-    "answer": "La Do Mi",
-    "position": 12
+    "answer": "La Do Mi"
   },
   {
     "question": "Bm",
-    "answer": "Si Ré Fa#",
-    "position": 13
+    "answer": "Si Ré Fa#"
   },
   {
     "question": "Num Izïa",
-    "answer": "07 82 69 91 56",
-    "position": 14
+    "answer": "07 82 69 91 56"
   }
 ]

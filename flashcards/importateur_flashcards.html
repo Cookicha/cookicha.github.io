@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Importateur de cartes mémoire</title>
+<style>
+:root{color-scheme:light;--ink:#252525;--muted:#666;--line:#dedede;--bg:#eee;--accent:#315d78}
+*{box-sizing:border-box}body{margin:0;padding:30px 16px 50px;background:var(--bg);color:var(--ink);font:16px/1.5 "Quicksand","Trebuchet MS",Arial,sans-serif}
+main{width:min(900px,100%);margin:auto}h1{font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.15rem;margin:0 0 12px}.intro,.hint,.privacy{color:var(--muted)}.intro{margin:0 0 22px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:clamp(18px,3vw,26px);margin:16px 0;box-shadow:0 2px 8px #00000008}
+.steps{padding-left:22px;margin:8px 0 14px}.steps li{margin:5px 0}textarea{width:100%;min-height:190px;resize:vertical;border:1px solid #c9c9c9;border-radius:9px;padding:13px;font:14px/1.5 ui-monospace,Consolas,monospace}
+textarea:focus{outline:3px solid #315d782e;border-color:var(--accent)}.hint,.privacy{font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button{border:1px solid var(--accent);border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:white}button:hover{background:#24475d}button.secondary{background:white;color:var(--accent)}button.secondary:hover{background:#e8f0f4}button:disabled{opacity:.45;cursor:not-allowed}
+.status{border-radius:9px;padding:11px 13px;margin-top:14px;font-size:.94rem}.info{background:#e8f0f4;color:#24475d}.warn{background:#fff5df;color:#8a5814}.error{background:#fff0f0;color:#9c3434}.success{background:#edf7f0;color:#286344}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.stat{background:#f3f3f3;border-radius:7px;padding:6px 10px;font-size:.9rem}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:420px}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#f6f6f6;font-size:.9rem}tr:last-child td{border-bottom:0}td{white-space:pre-wrap;overflow-wrap:anywhere}.row-error td{background:#fff0f0}.row-duplicate td{background:#fff5df}.tag{display:inline-block;font-size:.76rem;font-weight:bold;border-radius:5px;padding:2px 6px;margin-left:5px}.tag.error{background:#f6d5d5;color:#9c3434}.tag.duplicate{background:#f8e6bd;color:#8a5814}.hidden{display:none}code{background:#f1f1f1;border-radius:4px;padding:1px 4px}
+@media(max-width:560px){body{padding:22px 12px 40px}.panel{border-radius:11px}button{flex:1 1 auto}}
+</style></head>
+<body><main>
+<h1>Importateur de cartes mémoire</h1>
+<p class="intro">Transforme deux colonnes de tableur en fichier <code>cards.json</code> pour ton application de flashcards.</p>
+<section class="panel">
+<h2>1. Préparer et coller les cartes</h2>
+<ol class="steps"><li>Dans ton tableur, mets les questions dans la première colonne et les réponses dans la deuxième.</li><li>Sélectionne les cellules à importer, puis copie-les.</li><li>Colle-les dans la zone ci-dessous. Tu peux inclure une première ligne « Question » et « Réponse ».</li></ol>
+<p class="hint">Les colonnes doivent être séparées par une tabulation : le copier-coller direct depuis un tableur le fait automatiquement.</p>
+<textarea id="pasteArea" spellcheck="false" placeholder="Question&#9;Réponse&#10;Quelle est la capitale de l'Italie ?&#9;Rome&#10;Que signifie kWh ?&#9;Kilowattheure"></textarea>
+<div class="actions"><button id="analyzeBtn">Analyser les cartes</button><button id="clearBtn" class="secondary">Effacer</button></div>
+<div id="inputStatus" class="status info" role="status">Colle tes deux colonnes, puis clique sur « Analyser les cartes ».</div>
+</section>
+<section id="previewPanel" class="panel hidden">
+<h2>2. Vérifier l'aperçu</h2><div id="stats" class="stats"></div><div id="previewStatus" class="status hidden" role="status"></div>
+<div class="table-wrap"><table><thead><tr><th style="width:45%">Question</th><th>Réponse</th></tr></thead><tbody id="previewBody"></tbody></table></div>
+<p class="hint">Les lignes en erreur ne seront pas exportées. Les doublons sont signalés mais conservés.</p>
+<div class="actions"><button id="downloadBtn" disabled>Télécharger cards.json</button><button id="copyBtn" class="secondary" disabled>Copier le JSON</button></div><div id="exportStatus" class="status hidden" role="status"></div>
+</section>
+<section class="panel"><h2>À savoir</h2><p class="privacy">Tout se passe localement dans cette page : les données ne sont envoyées à aucun serveur. Le fichier contient seulement <code>question</code> et <code>answer</code> ; ton application génère les identifiants et gère l'ordre des cartes.</p><p class="privacy">Après téléchargement, remplace le fichier <code>cards.json</code> de ton application par le nouveau fichier.</p></section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), paste=$("pasteArea");
+let cards=[],json="";
+function parseTSV(s){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(c==='"'){if(quoted&&s[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}
+  else if(c==="\t"&&!quoted){row.push(cell);cell="";}
+  else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&s[i+1]==="\n")i++;row.push(cell);rows.push(row);row=[];cell="";}
+  else cell+=c;
+ }
+ row.push(cell);if(row.some(v=>v.length)||row.length>1)rows.push(row);return rows;
+}
+const header=r=>r&&r.length>=2&&["question","questions","recto","face avant"].includes(r[0].trim().toLocaleLowerCase("fr"))&&["réponse","reponse","réponses","reponses","verso","face arrière","face arriere"].includes(r[1].trim().toLocaleLowerCase("fr"));
+function status(el,msg,type){el.textContent=msg;el.className="status "+type;}
+function analyze(){
+ if(!paste.value.trim()){$("previewPanel").classList.add("hidden");status($("inputStatus"),"La zone est vide. Colle d'abord les deux colonnes de ton tableur.","warn");return;}
+ const rows=parseTSV(paste.value),hasHeader=header(rows[0]);if(hasHeader)rows.shift();
+ const shown=[],problems=[],seen=new Map();cards=[];
+ rows.forEach((r,i)=>{
+  const line=i+1+(hasHeader?1:0);if(r.every(v=>v.trim()===""))return;
+  if(r.length!==2){problems.push(`Ligne ${line} : ${r.length} colonne(s) au lieu de 2.`);shown.push({r,error:`Ligne incorrecte : ${r.length} colonne(s)`});return;}
+  const q=r[0].trim(),a=r[1].trim();
+  if(!q||!a){problems.push(`Ligne ${line} : question ou réponse vide.`);shown.push({r:[q,a],error:"Question ou réponse vide"});return;}
+  const key=q+"\0"+a,duplicate=seen.has(key);if(duplicate)problems.push(`Ligne ${line} : doublon de la ligne ${seen.get(key)}.`);else seen.set(key,line);
+  cards.push({question:q,answer:a});shown.push({r:[q,a],duplicate});
+ });
+ json=JSON.stringify(cards,null,2);$("previewBody").replaceChildren();
+ shown.forEach(item=>{const tr=document.createElement("tr");if(item.error)tr.className="row-error";else if(item.duplicate)tr.className="row-duplicate";
+  const q=document.createElement("td"),a=document.createElement("td");q.textContent=item.r[0]??"";a.textContent=item.r[1]??"";
+  if(item.error||item.duplicate){const tag=document.createElement("span");tag.className="tag "+(item.error?"error":"duplicate");tag.textContent=item.error||"Doublon";(item.error?q:a).appendChild(tag);}tr.append(q,a);$("previewBody").appendChild(tr);
+ });
+ const errors=shown.filter(x=>x.error).length,dupes=shown.filter(x=>x.duplicate).length;$("stats").replaceChildren();
+ [`${cards.length} carte(s) exportable(s)`,`${errors} ligne(s) en erreur`,`${dupes} doublon(s)`].forEach(t=>{const s=document.createElement("span");s.className="stat";s.textContent=t;$("stats").appendChild(s);});
+ $("previewPanel").classList.remove("hidden");$("downloadBtn").disabled=$("copyBtn").disabled=cards.length===0;
+ const ps=$("previewStatus");if(errors)status(ps,`${errors} ligne(s) incorrecte(s) seront ignorées. Corrige-les dans le tableur puis recolle les données si besoin.`,"warn");
+ else if(dupes)status(ps,"Les doublons sont conservés dans l'export. Supprime-les dans le tableur si ce n'est pas volontaire.","warn");
+ else status(ps,"Tout est prêt : les cartes peuvent être exportées.","success");
+ ps.classList.remove("hidden");status($("inputStatus"),"Analyse terminée.","success");$("exportStatus").classList.add("hidden");
+}
+$("analyzeBtn").addEventListener("click",analyze);
+$("clearBtn").addEventListener("click",()=>{paste.value="";$("previewPanel").classList.add("hidden");cards=[];json="";status($("inputStatus"),"Zone effacée. Tu peux coller un nouveau jeu de cartes.","info");paste.focus();});
+$("downloadBtn").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([json+"\n"],{type:"application/json;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="cards.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);status($("exportStatus"),"Fichier cards.json téléchargé. Tu peux remplacer l'ancien dans ton application.","success");$("exportStatus").classList.remove("hidden");});
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(json);status($("exportStatus"),"JSON copié dans le presse-papiers.","success");}catch{status($("exportStatus"),"Copie automatique indisponible dans ce navigateur. Utilise plutôt le téléchargement.","warn");}$("exportStatus").classList.remove("hidden");});
+})();
+</script></body></html>

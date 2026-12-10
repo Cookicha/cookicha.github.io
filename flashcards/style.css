@@ -159,6 +159,15 @@ main {
 .rating-area {
   width: 100%;
 }
+.rating-area.gris button.rating {
+  background: #ccc;
+}
+.rating-area.gris button.rating:hover {
+  background: #ddd;
+}
+.rating-area.gris .rating-title {
+  color: #ccc;
+}
 
 .rating-title {
   text-align: center;

@@ -75,7 +75,7 @@ async function syncSourceCards() {
   let response;
   try {
     response = await fetch("./cards.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    // if (!response.ok) throw new Error(`HTTP ${response.status}`);
   } catch (error) {
     // Offline: use the already imported IndexedDB copy.
     return;
@@ -151,18 +151,20 @@ function render() {
 
   currentCard = cards[0];
   $("#question").textContent = currentCard.question;
-  $("#answer").textContent = currentCard.answer;
-
   $("#card").classList.remove("is-flipped");
-  $("#rating-area").hidden = true;
-  $("#status").textContent = `Carte en surface · ${cards.length} carte${cards.length > 1 ? "s" : ""} dans la pile`;
+  $("#rating-area").classList.toggle("gris");
+  $("#answer").textContent = "";
+  setTimeout(function () {
+    $("#answer").textContent = currentCard.answer;
+  }, 200);
+  // $("#status").textContent = `Carte en surface · ${cards.length} carte${cards.length > 1 ? "s" : ""} dans la pile`;
 }
 
 function flipCard() {
   if (!currentCard) return;
   const cardElement = $("#card");
   cardElement.classList.toggle("is-flipped");
-  $("#rating-area").hidden = !cardElement.classList.contains("is-flipped");
+  $("#rating-area").classList.toggle("gris", !cardElement.classList.contains("is-flipped"));
 }
 
 function getMoveDistance(level, pileLength) {
@@ -189,12 +191,13 @@ async function rateCurrentCard(level) {
   cards.splice(targetIndex, 0, card);
   normalizePositions(cards);
   await saveAllCards(cards);
+  $("#rating-area").classList.add("gris");
   render();
 }
 
 async function resetPile() {
   const confirmed = confirm(
-    "Réinitialiser la pile ? Les cartes seront remises dans l'ordre initial de cards.json. Les cartes ajoutées depuis le dernier import seront conservées à la fin."
+    "Réinitialiser la pile ? Les cartes seront remises dans l'ordre initial de cards.json."
   );
   if (!confirmed) return;
 
@@ -260,7 +263,7 @@ async function init() {
   } catch (error) {
     console.error(error);
     $("#pile-count").textContent = "Erreur de chargement";
-    $("#status").textContent = "Vérifie le fichier cards.json et recharge la page.";
+    // $("#status").textContent = "Vérifie le fichier cards.json et recharge la page.";
   }
 
   if ("serviceWorker" in navigator) {
