@@ -118,8 +118,7 @@ async function syncSourceCards() {
   if (additions.length) {
     const combined = [...existing].sort((a, b) => a.position - b.position);
     additions.forEach(card => {
-      card.position = combined.length;
-      combined.push(card);
+      combined.unshift(card);
     });
     normalizePositions(combined);
     await saveAllCards(combined);
