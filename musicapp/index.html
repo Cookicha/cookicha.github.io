@@ -4,7 +4,14 @@
 <head>
   <meta charset="utf-8" />
   <title>Roue Musicale</title>
-  <link rel="shortcut icon" type="image/x-icon" href="img/musicapp-favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#20232a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="initial-scale=1.0, width=device-width, height=device-height" />
@@ -44,7 +51,7 @@
     </main>
 
     <footer>
-      <div>Fait par <a href="https://www.martingalilee.fr" target="_blank">Martin</a> &ndash; 2026 &ndash; ☕ <a href="https://share.weropay.eu/p/1/c/5jbpk6rxmo" target="_blank">Soutenir</a></div>
+      <div>Fait par <a href="https://www.martingalilee.fr" target="_blank" rel="noopener">Martin</a> &ndash; 2026 &ndash; ☕ <a href="https://share.weropay.eu/p/1/c/5jbpk6rxmo" target="_blank" rel="noopener">Soutenir</a> <button id="installApp" type="button" hidden>Installer l’application</button></div>
     </footer>
 
   </div>
@@ -54,6 +61,35 @@
   <script type="text/javascript" src="js/data.js"></script>
   <script type="text/javascript" src="js/wheel.js"></script>
   <script type="text/javascript" src="js/app.js"></script>
+  <script>
+    // Enregistre le service worker pour le fonctionnement hors connexion.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+          .catch(error => console.error('Enregistrement du service worker impossible :', error));
+      });
+    }
+
+    // Affiche un bouton d’installation lorsque Chrome rend l’installation disponible.
+    let installPrompt = null;
+    const installButton = document.getElementById('installApp');
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+    });
+    installButton.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => {
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+  </script>
 </body>
 
 </html>

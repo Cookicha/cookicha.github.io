@@ -434,3 +434,16 @@ WHEEL
 #center img {
   width: 3.6em;
 }
+
+/* Bouton d’installation PWA */
+#installApp {
+  margin-left: 0.6em;
+  padding: 0.35em 0.7em;
+  border: 1px solid currentColor;
+  border-radius: 0.35em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#installApp[hidden] { display: none; }

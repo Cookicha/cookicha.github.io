@@ -154,8 +154,35 @@ transposition: {
       "Tonique", "", "", "3<sup>ce</sup> min", "", "", "", "5<sup>te</sup>", "", "", "7<sup>e</sup> min", ""
     ]
   },
-  sus2: {
+  nine: {
     category: "chords",
+    name_en: "Dominant 9",
+    name_fr: "Dominant 9",
+    highlights: [0, 2, 4, 7, 10],
+    labels: [
+      "Tonique", "", "", "", "3<sup>ce</sup> Maj", "", "", "5<sup>te</sup>", "", "", "7<sup>e</sup> min", ""
+    ]
+  },
+  maj9: {
+    category: "chords",
+    name_en: "Major 7",
+    name_fr: "Majeur 7",
+    highlights: [0, 2, 4, 7, 11],
+    labels: [
+      "Tonique", "", "", "", "3<sup>ce</sup> Maj", "", "", "5<sup>te</sup>", "", "", "", "7<sup>e</sup> Maj"
+    ]
+  },
+  min9: {
+    category: "chords",
+    name_en: "Minor 7",
+    name_fr: "Mineur 7",
+    highlights: [0, 2, 3, 7, 10],
+    labels: [
+      "Tonique", "", "", "3<sup>ce</sup> min", "", "", "", "5<sup>te</sup>", "", "", "7<sup>e</sup> min", ""
+    ]
+  },
+  sus2: {
+  category: "chords",
     name_en: "Suspended Second",
     name_fr: "Seconde Suspendue",
     highlights: [0, 2, 7],
