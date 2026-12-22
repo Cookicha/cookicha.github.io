@@ -12,6 +12,7 @@ const MOVE_RULES = {
 let db;
 let cards = [];
 let currentCard = null;
+let ratingRevealed = false;
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -152,19 +153,29 @@ function render() {
   currentCard = cards[0];
   $("#question").textContent = currentCard.question;
   $("#card").classList.remove("is-flipped");
-  $("#rating-area").classList.toggle("gris");
+
+  // Appliquer l'état actuel des boutons sans l'inverser.
+  $("#rating-area").classList.toggle("gris", !ratingRevealed);
+
   $("#answer").textContent = "";
   setTimeout(function () {
     $("#answer").textContent = currentCard.answer;
   }, 200);
-  // $("#status").textContent = `Carte en surface · ${cards.length} carte${cards.length > 1 ? "s" : ""} dans la pile`;
 }
 
 function flipCard() {
   if (!currentCard) return;
+
   const cardElement = $("#card");
   cardElement.classList.toggle("is-flipped");
-  $("#rating-area").classList.toggle("gris", !cardElement.classList.contains("is-flipped"));
+
+  // Dès que la réponse est révélée, les boutons prennent leur couleur.
+  // Ils restent colorés si on retourne ensuite côté question.
+  if (cardElement.classList.contains("is-flipped")) {
+    ratingRevealed = true;
+  }
+
+  $("#rating-area").classList.toggle("gris", !ratingRevealed);
 }
 
 function getMoveDistance(level, pileLength) {
@@ -191,7 +202,9 @@ async function rateCurrentCard(level) {
   cards.splice(targetIndex, 0, card);
   normalizePositions(cards);
   await saveAllCards(cards);
-  $("#rating-area").classList.add("gris");
+
+  // Nouvelle carte : on recommence avec les boutons grisés.
+  ratingRevealed = false;
   render();
 }
 
@@ -230,6 +243,7 @@ async function resetPile() {
     normalizePositions(reordered);
     await saveAllCards(reordered);
     await refreshCards();
+    ratingRevealed = false;
     render();
   } catch (error) {
     alert("Impossible de réinitialiser depuis cards.json. Connecte-toi puis réessaie.");
