@@ -57,6 +57,22 @@ function saveAllCards(list) {
   });
 }
 
+// Enregistre l'ordre des cartes actives sans supprimer les cartes retirées.
+async function saveActiveCards(activeList) {
+  const all = await getAllCards();
+  const activeIds = new Set(activeList.map(card => card.id));
+
+  activeList.forEach((card, index) => {
+    card.position = index;
+  });
+
+  const updated = all.map(card => {
+    if (!activeIds.has(card.id)) return card;
+    return activeList.find(active => active.id === card.id);
+  });
+
+  await saveAllCards(updated);
+}
 function makeFingerprint(card) {
   return `${String(card.question).trim()}\u0000${String(card.answer).trim()}`;
 }
@@ -111,16 +127,17 @@ async function syncSourceCards() {
         id: crypto.randomUUID(),
         question: raw.question,
         answer: raw.answer,
-        position: null
+        position: null,
+        active: true
       });
     }
   }
 
   if (additions.length) {
-    const combined = [...existing].sort((a, b) => a.position - b.position);
-    additions.forEach(card => {
-      combined.unshift(card);
-    });
+    const combined = [
+      ...additions,
+      ...existing.sort((a, b) => a.position - b.position)
+    ];
     normalizePositions(combined);
     await saveAllCards(combined);
   }
@@ -133,9 +150,12 @@ function normalizePositions(list) {
 }
 
 async function refreshCards() {
-  cards = (await getAllCards()).sort((a, b) => a.position - b.position);
+  cards = (await getAllCards())
+    .filter(card => card.active !== false)
+    .sort((a, b) => a.position - b.position);
+
   normalizePositions(cards);
-  await saveAllCards(cards);
+  await saveActiveCards(cards);
 }
 
 function render() {
@@ -201,7 +221,7 @@ async function rateCurrentCard(level) {
 
   cards.splice(targetIndex, 0, card);
   normalizePositions(cards);
-  await saveAllCards(cards);
+  await saveActiveCards(cards);
 
   // Nouvelle carte : on recommence avec les boutons grisés.
   ratingRevealed = false;
@@ -231,14 +251,14 @@ async function resetPile() {
     for (const raw of source) {
       const key = makeFingerprint(raw);
       const match = buckets.get(key)?.shift();
-      if (match) reordered.push(match);
+      if (match) reordered.push({ ...match, active: true });
     }
 
     const used = new Set(reordered.map(card => card.id));
     existing
       .filter(card => !used.has(card.id))
       .sort((a, b) => a.position - b.position)
-      .forEach(card => reordered.push(card));
+      .forEach(card => reordered.push({ ...card, active: true }));
 
     normalizePositions(reordered);
     await saveAllCards(reordered);
@@ -248,6 +268,40 @@ async function resetPile() {
   } catch (error) {
     alert("Impossible de réinitialiser depuis cards.json. Connecte-toi puis réessaie.");
   }
+}
+async function shuffleCards() {
+  if (cards.length < 2) return;
+
+  // Mélange de Fisher-Yates.
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+
+  normalizePositions(cards);
+  await saveActiveCards(cards);
+
+  ratingRevealed = false;
+  render();
+}
+
+async function removeCurrentCard() {
+  if (!currentCard) return;
+
+  const removedId = currentCard.id;
+
+  const all = await getAllCards();
+  const updated = all.map(card =>
+    card.id === removedId
+      ? { ...card, active: false }
+      : card
+  );
+
+  await saveAllCards(updated);
+  await refreshCards();
+
+  ratingRevealed = false;
+  render();
 }
 
 function registerEvents() {
@@ -264,6 +318,8 @@ function registerEvents() {
   });
 
   $("#reset-button").addEventListener("click", resetPile);
+  $("#shuffle-button").addEventListener("click", shuffleCards);
+  $("#remove-button").addEventListener("click", removeCurrentCard);
 }
 
 async function init() {
