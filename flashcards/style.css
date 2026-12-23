@@ -308,3 +308,8 @@ footer {
     transition: none;
   }
 }
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    /* ton style hover */
+  }
+}
