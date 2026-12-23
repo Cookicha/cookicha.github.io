@@ -26,8 +26,9 @@
   {
     "question": "B",
     "answer": "Si Ré# Fa#"
-  },
-  {
+  }
+  // ,
+ /*  {
     "question": "Cm",
     "answer": "Do Mib Sol"
   },
@@ -79,5 +80,5 @@
   { "question": "G#m", "answer": "Sol# Si Ré#" },
   { "question": "Abm", "answer": "Lab Si Mib" },
   { "question": "A#m", "answer": "La# Do# Mi#" },
-  { "question": "Bbm", "answer": "Sib Réb Fa" }
+  { "question": "Bbm", "answer": "Sib Réb Fa" } */
 ]
